@@ -1,0 +1,74 @@
+@startuml TP4
+
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+skinparam classAttributeFontStyle normal
+skinparam classHeaderBackgroundColor #FFFFFF
+skinparam padding 2
+skinparam nodesep 60
+skinparam ranksep 80
+
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 2
+  FontColor #000000
+  HeaderBackgroundColor #FFFFFF
+  FontStyle bold
+  AttributeFontColor #000000
+  AttributeFontSize 11
+  AttributeFontStyle normal
+}
+
+skinparam interface {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+}
+
+skinparam ArrowColor #000000
+skinparam ArrowThickness 1
+skinparam ArrowFontColor #000000
+skinparam ArrowFontSize 11
+
+skinparam titleFontSize 18
+skinparam titleFontStyle bold
+skinparam titleFontColor #000000
+
+title Diagramme de classes - TP4
+
+class Parcours {
+  - nom : String
+  - cours : List<Cours>
+  --
+  + Parcours(nom)
+  + getNom() : String
+  + getCours() : List<Cours>
+  + ajouterCours(c : Cours) : void
+  + supprimerCours(c : Cours) : void
+  + contientCours(c : Cours) : boolean
+  + afficherCours() : void
+}
+
+class Cours {
+  - code : String
+  - intitule : String
+  - coefficient : int
+  - parcours : List<Parcours>
+  --
+  + Cours(code, intitule, coefficient)
+  + getCode() : String
+  + getIntitule() : String
+  + getCoefficient() : int
+  + getParcours() : List<Parcours>
+  + afficherCours() : void
+}
+
+Parcours "0..*" -- "0..*" Cours : cours partages
+@enduml

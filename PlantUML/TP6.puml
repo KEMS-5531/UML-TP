@@ -1,0 +1,107 @@
+@startuml TP6
+
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+skinparam classAttributeFontStyle normal
+skinparam classHeaderBackgroundColor #FFFFFF
+skinparam padding 2
+skinparam nodesep 60
+skinparam ranksep 80
+
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 2
+  FontColor #000000
+  HeaderBackgroundColor #FFFFFF
+  FontStyle bold
+  AttributeFontColor #000000
+  AttributeFontSize 11
+  AttributeFontStyle normal
+}
+
+skinparam interface {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+}
+
+skinparam ArrowColor #000000
+skinparam ArrowThickness 1
+skinparam ArrowFontColor #000000
+skinparam ArrowFontSize 11
+
+skinparam titleFontSize 18
+skinparam titleFontStyle bold
+skinparam titleFontColor #000000
+
+title Diagramme de classes - TP6
+
+class Etudiant {
+  - matricule : String
+  - nom : String
+  - parcours : String
+  - inscriptions : List<Inscription>
+  --
+  + Etudiant(matricule, nom, parcours)
+  + getMatricule() : String
+  + getNom() : String
+  + getParcours() : String
+  + getInscriptions() : List<Inscription>
+  + ajouterInscription(inscription : Inscription) : void
+  + retirerInscription(inscription : Inscription) : void
+}
+
+class Cours {
+  - code : String
+  - intitule : String
+  - coefficient : int
+  - parcours : List<String>
+  --
+  + Cours(code, intitule, coefficient)
+  + getCode() : String
+  + getIntitule() : String
+  + getCoefficient() : int
+  + ajouterParcours(nomParcours : String) : void
+  + estDansParcours(nomParcours : String) : boolean
+  + getParcours() : List<String>
+}
+
+class Inscription {
+  - etudiant : Etudiant
+  - cours : Cours
+  - dateInscription : LocalDate
+  - anneeUniversitaire : String
+  - statut : String
+  - notes : List<Note>
+  --
+  + Inscription(etudiant, cours, anneeUniversitaire)
+  + getEtudiant() : Etudiant
+  + getCours() : Cours
+  + getDateInscription() : LocalDate
+  + getAnneeUniversitaire() : String
+  + getStatut() : String
+  + getNotes() : List<Note>
+  + ajouterNote(note : Note) : void
+  + valider() : boolean
+  + annuler() : void
+}
+
+class Note {
+  - valeur : double
+  --
+  + Note(valeur)
+  + getValeur() : double
+  + setValeur(valeur : double) : void
+}
+
+Etudiant "1" -- "0..*" Inscription : possede
+Cours "1" -- "0..*" Inscription : concerne
+Inscription "1" *-- "0..*" Note : notes
+@enduml

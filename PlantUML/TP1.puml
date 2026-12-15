@@ -1,0 +1,93 @@
+@startuml TP1
+
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+skinparam classAttributeFontStyle normal
+skinparam classHeaderBackgroundColor #FFFFFF
+skinparam padding 2
+skinparam nodesep 60
+skinparam ranksep 80
+
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 2
+  FontColor #000000
+  HeaderBackgroundColor #FFFFFF
+  FontStyle bold
+  AttributeFontColor #000000
+  AttributeFontSize 11
+  AttributeFontStyle normal
+}
+
+skinparam interface {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+}
+
+skinparam ArrowColor #000000
+skinparam ArrowThickness 1
+skinparam ArrowFontColor #000000
+skinparam ArrowFontSize 11
+
+skinparam titleFontSize 18
+skinparam titleFontStyle bold
+skinparam titleFontColor #000000
+
+title Diagramme de classes - TP1
+
+abstract class Personne {
+  - id : String
+  - nom : String
+  - prenom : String
+  - email : String
+  - telephone : String
+  --
+  + Personne(id, nom, prenom, email, telephone)
+  + getId() : String
+  + getNom() : String
+  + getPrenom() : String
+  + getEmail() : String
+  + getTelephone() : String
+  + setNom(nom : String) : void
+  + setPrenom(prenom : String) : void
+  + setEmail(email : String) : void
+  + setTelephone(telephone : String) : void
+  + {abstract} afficher() : void
+}
+
+class Etudiant {
+  - matricule : String
+  - niveau : String
+  - parcours : String
+  - inscriptions : List<String>
+  --
+  + Etudiant(id, nom, prenom, email, telephone, matricule, niveau, parcours)
+  + getMatricule() : String
+  + getNiveau() : String
+  + getParcours() : String
+  + getInscriptions() : List<String>
+  + ajouterInscription(cours : String) : void
+  + afficher() : void
+}
+
+class Enseignant {
+  - specialite : String
+  - grade : String
+  --
+  + Enseignant(id, nom, prenom, email, telephone, specialite, grade)
+  + getSpecialite() : String
+  + getGrade() : String
+  + afficher() : void
+}
+
+Personne <|-- Etudiant
+Personne <|-- Enseignant
+@enduml

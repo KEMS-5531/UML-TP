@@ -1,0 +1,264 @@
+@startuml TP9
+
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+skinparam classAttributeFontStyle normal
+skinparam classHeaderBackgroundColor #FFFFFF
+skinparam padding 2
+skinparam nodesep 60
+skinparam ranksep 80
+
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 2
+  FontColor #000000
+  HeaderBackgroundColor #FFFFFF
+  FontStyle bold
+  AttributeFontColor #000000
+  AttributeFontSize 11
+  AttributeFontStyle normal
+}
+
+skinparam interface {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+}
+
+skinparam ArrowColor #000000
+skinparam ArrowThickness 1
+skinparam ArrowFontColor #000000
+skinparam ArrowFontSize 11
+
+skinparam titleFontSize 18
+skinparam titleFontStyle bold
+skinparam titleFontColor #000000
+
+title Diagramme de classes - TP9
+
+abstract class Personne {
+  - id : String
+  - nom : String
+  - prenom : String
+  - email : String
+  - telephone : String
+  --
+  + Personne(id, nom, prenom, email, telephone)
+  + getId() : String
+  + getNom() : String
+  + getPrenom() : String
+  + getEmail() : String
+  + getTelephone() : String
+  + setNom(nom : String) : void
+  + setPrenom(prenom : String) : void
+  + setEmail(email : String) : void
+  + setTelephone(telephone : String) : void
+  + {abstract} afficher() : void
+}
+
+class Etudiant {
+  - matricule : String
+  - niveau : String
+  - parcours : Parcours
+  - inscriptions : List<Inscription>
+  --
+  + Etudiant(id, nom, prenom, email, telephone, matricule, niveau, parcours)
+  + getMatricule() : String
+  + getNiveau() : String
+  + getParcours() : Parcours
+  + getInscriptions() : List<Inscription>
+  + ajouterInscription(i : Inscription) : void
+  + retirerInscription(i : Inscription) : void
+  + afficher() : void
+}
+
+class Enseignant {
+  - specialite : String
+  - grade : String
+  --
+  + Enseignant(id, nom, prenom, email, telephone, specialite, grade)
+  + getSpecialite() : String
+  + getGrade() : String
+  + afficher() : void
+}
+
+class Departement {
+  - nom : String
+  - enseignants : List<Enseignant>
+  --
+  + Departement(nom)
+  + getNom() : String
+  + ajouterEnseignant(e : Enseignant) : void
+  + retirerEnseignant(e : Enseignant) : void
+  + getNombreEnseignants() : int
+  + afficherEnseignants() : void
+}
+
+class Parcours {
+  - nom : String
+  - cours : List<Cours>
+  --
+  + Parcours(nom)
+  + getNom() : String
+  + getCours() : List<Cours>
+  + ajouterCours(c : Cours) : void
+  + supprimerCours(c : Cours) : void
+  + contientCours(c : Cours) : boolean
+  + afficherCours() : void
+}
+
+class Cours {
+  - code : String
+  - intitule : String
+  - coefficient : int
+  - enseignant : Enseignant
+  - evaluations : List<Evaluation>
+  - parcours : List<Parcours>
+  --
+  + Cours(code, intitule, coefficient, enseignant)
+  + getCode() : String
+  + getIntitule() : String
+  + getCoefficient() : int
+  + getEnseignant() : Enseignant
+  + getEvaluations() : List<Evaluation>
+  + getParcours() : List<Parcours>
+  + ajouterEvaluation(code, type, coefficient) : Evaluation
+  + contientEvaluation(e : Evaluation) : boolean
+  + getEvaluation(code : String) : Evaluation
+  + afficherCours() : void
+}
+
+class Evaluation {
+  - code : String
+  - type : String
+  - coefficient : int
+  --
+  + Evaluation(code, type, coefficient)
+  + getCode() : String
+  + getType() : String
+  + getCoefficient() : int
+}
+
+class Note {
+  - valeur : double
+  - evaluation : Evaluation
+  --
+  + Note(valeur, evaluation)
+  + getValeur() : double
+  + setValeur(valeur : double) : void
+  + getEvaluation() : Evaluation
+}
+
+interface Evaluable {
+  + calculerMoyenne() : double
+  + estAdmis() : boolean
+}
+
+class Inscription {
+  - etudiant : Etudiant
+  - cours : Cours
+  - dateInscription : LocalDate
+  - anneeUniversitaire : String
+  - statut : String
+  - notes : List<Note>
+  --
+  + Inscription(etudiant, cours, anneeUniversitaire)
+  + getEtudiant() : Etudiant
+  + getCours() : Cours
+  + getDateInscription() : LocalDate
+  + getAnneeUniversitaire() : String
+  + getStatut() : String
+  + getNotes() : List<Note>
+  + valider() : boolean
+  + annuler() : void
+  + ajouterNote(e : Evaluation, valeur : double) : void
+  + modifierNote(e : Evaluation, valeur : double) : void
+  + estComplete() : boolean
+  + calculerMoyenne() : double
+  + estAdmis() : boolean
+  + supprimerNotes() : void
+}
+
+class ReleveNotes {
+  - etudiant : Etudiant
+  - annee : String
+  - inscriptions : List<Inscription>
+  --
+  + ReleveNotes(etudiant, annee)
+  + getEtudiant() : Etudiant
+  + getAnnee() : String
+  + getInscriptions() : List<Inscription>
+  + ajouterInscription(i : Inscription) : void
+  + estComplet() : boolean
+  + calculerMoyenne() : double
+  + estAdmis() : boolean
+}
+
+class GestionAcademique {
+  - etudiants : List<Etudiant>
+  - enseignants : List<Enseignant>
+  - departements : List<Departement>
+  - parcours : List<Parcours>
+  - cours : List<Cours>
+  - inscriptions : List<Inscription>
+  --
+  + ajouterEtudiant(e : Etudiant) : void
+  + rechercherEtudiant(matricule : String) : Etudiant
+  + ajouterEnseignant(e : Enseignant) : void
+  + rechercherEnseignant(id : String) : Enseignant
+  + ajouterDepartement(d : Departement) : void
+  + rechercherDepartement(nom : String) : Departement
+  + ajouterParcours(p : Parcours) : void
+  + rechercherParcours(nom : String) : Parcours
+  + ajouterCours(c : Cours) : void
+  + rechercherCours(code : String) : Cours
+  + affecterEnseignantADepartement(nomDepartement, idEnseignant) : void
+  + ajouterCoursAParcours(nomParcours, codeCours) : void
+  + rechercherInscription(matricule, codeCours, annee) : Inscription
+  + inscrire(matricule, codeCours, annee) : Inscription
+  + supprimerInscription(i : Inscription) : void
+  + creerEvaluation(codeCours, code, type, coefficient) : void
+  + saisirNote(matricule, codeCours, annee, codeEvaluation, valeur) : void
+  + modifierNote(matricule, codeCours, annee, codeEvaluation, valeur) : void
+  + genererReleve(matricule, annee) : ReleveNotes
+  + etudiantsAdmis(annee) : List<Etudiant>
+  + getEtudiants() : List<Etudiant>
+  + getEnseignants() : List<Enseignant>
+  + getCours() : List<Cours>
+}
+
+class RapportService {
+  + imprimer(releve : ReleveNotes) : void
+}
+
+class Main {
+  + main(args : String[]) : void
+}
+
+Personne <|-- Etudiant
+Personne <|-- Enseignant
+
+Etudiant "0..*" --> "1" Parcours : appartient
+Parcours "0..*" -- "0..*" Cours : cours partages
+Cours "0..*" --> "1" Enseignant : enseignant
+Departement "0..*" o-- "0..*" Enseignant : regroupe
+Cours "1" *-- "0..*" Evaluation : evaluations
+Etudiant "1" -- "0..*" Inscription : inscriptions
+Cours "1" -- "0..*" Inscription : inscriptions
+Inscription "1" *-- "0..*" Note : notes
+Note "0..*" --> "1" Evaluation : evaluation
+
+Inscription ..|> Evaluable
+ReleveNotes ..|> Evaluable
+ReleveNotes "1" -- "0..*" Inscription : regroupe
+RapportService ..> ReleveNotes : utilise
+Main ..> GestionAcademique : utilise
+Main ..> RapportService : utilise
+@enduml

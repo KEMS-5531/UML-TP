@@ -1,0 +1,127 @@
+@startuml TP8
+
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+skinparam classAttributeFontStyle normal
+skinparam classHeaderBackgroundColor #FFFFFF
+skinparam padding 2
+skinparam nodesep 60
+skinparam ranksep 80
+
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 2
+  FontColor #000000
+  HeaderBackgroundColor #FFFFFF
+  FontStyle bold
+  AttributeFontColor #000000
+  AttributeFontSize 11
+  AttributeFontStyle normal
+}
+
+skinparam interface {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+}
+
+skinparam ArrowColor #000000
+skinparam ArrowThickness 1
+skinparam ArrowFontColor #000000
+skinparam ArrowFontSize 11
+
+skinparam titleFontSize 18
+skinparam titleFontStyle bold
+skinparam titleFontColor #000000
+
+title Diagramme de classes - TP8
+
+interface Evaluable {
+  + calculerMoyenne() : double
+  + estAdmis() : boolean
+}
+
+class Cours {
+  - code : String
+  - intitule : String
+  - coefficient : int
+  - evaluations : List<Evaluation>
+  --
+  + Cours(code, intitule, coefficient)
+  + getCode() : String
+  + getIntitule() : String
+  + getCoefficient() : int
+  + getEvaluations() : List<Evaluation>
+  + ajouterEvaluation(code, type, coefficient) : Evaluation
+  + contientEvaluation(e : Evaluation) : boolean
+}
+
+class Evaluation {
+  - code : String
+  - type : String
+  - coefficient : int
+  --
+  + Evaluation(code, type, coefficient)
+  + getCode() : String
+  + getType() : String
+  + getCoefficient() : int
+}
+
+class Inscription {
+  - etudiant : String
+  - cours : Cours
+  - anneeUniversitaire : String
+  - notes : List<Note>
+  --
+  + Inscription(etudiant, cours, anneeUniversitaire)
+  + getEtudiant() : String
+  + getCours() : Cours
+  + getAnneeUniversitaire() : String
+  + getNotes() : List<Note>
+  + ajouterNote(e : Evaluation, valeur : double) : void
+  + modifierNote(e : Evaluation, valeur : double) : void
+  + estComplete() : boolean
+  + calculerMoyenne() : double
+  + estAdmis() : boolean
+}
+
+class Note {
+  - valeur : double
+  - evaluation : Evaluation
+  --
+  + Note(valeur, evaluation)
+  + getValeur() : double
+  + setValeur(valeur : double) : void
+  + getEvaluation() : Evaluation
+}
+
+class ReleveNotes {
+  - etudiant : String
+  - annee : String
+  - inscriptions : List<Inscription>
+  --
+  + ReleveNotes(etudiant, annee)
+  + getEtudiant() : String
+  + getAnnee() : String
+  + getInscriptions() : List<Inscription>
+  + ajouterInscription(i : Inscription) : void
+  + estComplet() : boolean
+  + calculerMoyenne() : double
+  + estAdmis() : boolean
+}
+
+Inscription ..|> Evaluable
+ReleveNotes ..|> Evaluable
+Cours "1" *-- "0..*" Evaluation : evaluations
+Inscription "1" *-- "0..*" Note : notes
+Note "0..*" --> "1" Evaluation : evaluation
+Inscription "0..*" --> "1" Cours : cours
+ReleveNotes "1" -- "0..*" Inscription : regroupe
+@enduml
