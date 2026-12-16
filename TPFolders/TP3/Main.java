@@ -13,6 +13,7 @@ public class Main {
         informatique.retirerEnseignant(ens);
 
 
+        System.out.println("");
         System.out.println("Informatique : " + informatique.getNombreEnseignants());
         System.out.println("IA : " + ia.getNombreEnseignants());
 

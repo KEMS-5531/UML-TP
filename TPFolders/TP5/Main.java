@@ -18,6 +18,7 @@ public class Main {
 
 
 
+        System.out.println("");
         System.out.println("Java : " + java.getNombreEvaluations() + " evaluations");
         System.out.println("UML : " + uml.getNombreEvaluations() + " evaluations");
         System.out.println("BDD : " + bdd.getNombreEvaluations() + " evaluations");

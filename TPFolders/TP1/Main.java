@@ -18,11 +18,13 @@ public class Main {
                                 "BDD", "Assistant");
 
 
-                                
+                System.out.println("\n");       
                 e1.afficher();
                 e2.afficher();
+                System.out.println("\n");
                 ens1.afficher();
                 ens2.afficher();
+                System.out.println("\n");       
 
                 
         }

@@ -29,6 +29,7 @@ public class Main {
         iad.afficherCours();
 
         
+        System.out.println("");
         System.out.println("Meme objet Java : " + (glbd.getCours().get(0) == iad.getCours().get(0)));
 
         arsb.supprimerCours(bdd);

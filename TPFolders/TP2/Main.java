@@ -10,7 +10,7 @@ public class Main {
         Cours uml = new Cours("UML01", "UML", 2, ensUml);
         Cours bdd = new Cours("BDD01", "BDD", 2, ensBdd);
 
-
+        System.out.println("");
         java.afficherCours();
         uml.afficherCours();
         bdd.afficherCours();
